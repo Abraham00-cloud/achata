@@ -1,0 +1,33 @@
+services:
+  postgres:
+    image: postgres
+    container_name: postgres_sql
+    environment:
+      POSTGRES_DB: Achata_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: pinpasser123
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - Achata_network
+    ports:
+      - 5433:5432
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.6.0
+    container_name: Keycloak_server
+    ports:
+      - 8080:8080
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: Pinpasser123
+    networks:
+      - Achata_network
+    command:
+      - "start-dev"
+
+volumes:
+  postgres_data:
+    driver: local
+networks:
+  Achata_network:
+    driver: bridge

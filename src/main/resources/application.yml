@@ -1,0 +1,28 @@
+server:
+  port: 8081
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/Achata_db
+    username: postgres
+    password: pinpasser123
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format-sql: true
+    database: POSTGRESQL
+  security:
+   oauth2:
+     resourceserver:
+       jwt:
+         issuer-uri: http://localhost:8080/realms/Achata
+  servlet:
+    multipart:
+      max-file-size: 50MB
+
+application:
+  file:
+    uploads:
+      media-output-path: ./uploads
